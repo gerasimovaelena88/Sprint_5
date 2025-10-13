@@ -1,32 +1,32 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from data import TIMEOUTS, URLS
+from data import TestData
 from locators import *
 
-def wait_for_element(driver, locator, timeout=TIMEOUTS["default"]):
+def wait_for_element(driver, locator, timeout=TestData.TIMEOUTS.DEFAULT):
     """Ожидание элемента"""
     return WebDriverWait(driver, timeout).until(
         EC.visibility_of_element_located(locator)
     )
 
-def wait_for_element_clickable(driver, locator, timeout=TIMEOUTS["default"]):
+def wait_for_element_clickable(driver, locator, timeout=TestData.TIMEOUTS.DEFAULT):
     """Ожидание кликабельного элемента"""
     return WebDriverWait(driver, timeout).until(
         EC.element_to_be_clickable(locator)
     )
 
-def wait_for_url(driver, url, timeout=TIMEOUTS["default"]):
+def wait_for_url(driver, url, timeout=TestData.TIMEOUTS.DEFAULT):
     """Ожидание URL"""
     return WebDriverWait(driver, timeout).until(EC.url_to_be(url))
 
-def wait_for_url_contains(driver, url_part, timeout=TIMEOUTS["default"]):
+def wait_for_url_contains(driver, url_part, timeout=TestData.TIMEOUTS.DEFAULT):
     """Ожидание части URL"""
     return WebDriverWait(driver, timeout).until(EC.url_contains(url_part))
 
 # Функции для регистрации
 def go_to_registration_page(driver):
     """Переход на страницу регистрации"""
-    driver.get(URLS["register"])
+    driver.get(TestData.URLS.REGISTER)
     wait_for_element(driver, RegistrationLocators.REGISTRATION_TITLE)
 
 def fill_registration_form(driver, name, email, password):
@@ -59,9 +59,16 @@ def fill_login_form(driver, email, password):
 
 def login_user(driver, email, password):
     """Полный процесс логина"""
-    driver.get(URLS["login"])
+    driver.get(TestData.URLS.LOGIN)
     wait_for_element(driver, LoginLocators.LOGIN_TITLE)
     login_button = fill_login_form(driver, email, password)
     login_button.click()
-    wait_for_url(driver, URLS["main"])
-    
+    wait_for_url(driver, TestData.URLS.MAIN)
+
+def generate_registration_data(fake):
+    """Генерация данных для регистрации"""
+    return (
+        f"test_{fake.unique.random_int(1000, 9999)}@example.com",
+        "TestPassword123!",
+        f"{fake.first_name()} {fake.last_name()}"
+    )

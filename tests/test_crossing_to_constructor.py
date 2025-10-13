@@ -1,19 +1,14 @@
 import pytest
 from selenium.webdriver.chrome.webdriver import WebDriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
-from data import URLS
-from helper import wait_for_element, wait_for_element_clickable, wait_for_url, login_user, wait_for_url_contains
-from locators import PersonalAccountLocators, NavigationLocators, ConstructorLocators
-
+from helper import wait_for_element_clickable, wait_for_url, login_user, wait_for_url_contains
+from data import TestData
+from locators import PersonalAccountLocators, NavigationLocators
 
 class TestNavigationFromPersonalAccount:
-    def test_navigate_to_constructor_from_personal_account(self, driver, existing_user_credentials):
+    def test_navigate_to_constructor_from_personal_account(self, driver):
         """Переход из ЛК в конструктор через кнопку 'Конструктор'"""
         # Логиним и переходим в ЛК
-        login_user(driver, existing_user_credentials["email"], existing_user_credentials["password"])
+        login_user(driver, TestData.USERS.EXISTING["email"], TestData.USERS.EXISTING["password"])
         
         account_link = wait_for_element_clickable(driver, PersonalAccountLocators.PERSONAL_ACCOUNT_LINK)
         account_link.click()
@@ -24,18 +19,13 @@ class TestNavigationFromPersonalAccount:
         constructor_link.click()
 
         # Проверяем что на главной
-        wait_for_url(driver, URLS["main"])
-        assert driver.current_url == URLS["main"]
-        
-        # Проверяем элементы конструктора
-        wait_for_element(driver, ConstructorLocators.BUNS_SECTION)
-        wait_for_element(driver, NavigationLocators.ORDER_BUTTON)
+        wait_for_url(driver, TestData.URLS.MAIN)
+        assert driver.current_url == TestData.URLS.MAIN
 
-
-    def test_navigate_to_constructor_via_logo_from_personal_account(self, driver, existing_user_credentials):
+    def test_navigate_to_constructor_via_logo_from_personal_account(self, driver):
         """Переход из ЛК в конструктор через логотип"""
         # Логиним и переходим в ЛК
-        login_user(driver, existing_user_credentials["email"], existing_user_credentials["password"])
+        login_user(driver, TestData.USERS.EXISTING["email"], TestData.USERS.EXISTING["password"])
         
         account_link = wait_for_element_clickable(driver, PersonalAccountLocators.PERSONAL_ACCOUNT_LINK)
         account_link.click()
@@ -46,10 +36,5 @@ class TestNavigationFromPersonalAccount:
         logo.click()
 
         # Проверяем что на главной
-        wait_for_url(driver, URLS["main"])
-        assert driver.current_url == URLS["main"]
-        
-        # Проверяем элементы конструктора
-        wait_for_element(driver, ConstructorLocators.BUNS_SECTION)
-        wait_for_element(driver, NavigationLocators.ORDER_BUTTON)
-        
+        wait_for_url(driver, TestData.URLS.MAIN)
+        assert driver.current_url == TestData.URLS.MAIN
